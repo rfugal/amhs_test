@@ -1,0 +1,21 @@
+{
+  "stockers": [
+    "STKR31N",
+    "STKR33N",
+    "STKR34N",
+    "STKR35S",
+    "STKR35N"
+  ],
+  "test_duration_hours": 24,
+  "phase1_duration_hours": 12,
+  "phase2_duration_hours": 12,
+  "phase1_jobs_per_hour": 200,
+  "ohv_count": 14,
+  "ohv_moves_per_hour": 25,
+  "output_files": {
+    "phase1": "phase1_jobs.csv",
+    "phase2": "phase2_jobs.csv",
+    "summary": "test_summary.txt"
+  },
+  "traffic_ratios_file": "traffic_ratios.csv"
+}

@@ -1,0 +1,126 @@
+================================================================================
+MCS STRESS TEST SUMMARY
+================================================================================
+
+Test Duration: 24 hours
+Phase 1 Duration: 12 hours
+Phase 2 Duration: 12 hours
+
+CARRIER REQUIREMENTS
+--------------------------------------------------------------------------------
+Total Carriers Needed: 144
+
+Initial Carrier Placement (Phase 1 Start):
+  STKR31N: 19 carriers
+  STKR33N: 38 carriers
+  STKR34N: 38 carriers
+  STKR35S: 22 carriers
+  STKR35N: 27 carriers
+
+Carrier Distribution at Phase Transitions:
+  Phase 1 End: [('STKR31N', 27), ('STKR33N', 34), ('STKR34N', 34), ('STKR35S', 22), ('STKR35N', 27)]
+  Phase 2 End: [('STKR31N', 23), ('STKR33N', 38), ('STKR34N', 39), ('STKR35S', 16), ('STKR35N', 28)]
+
+PHASE 1 - ROUND-ROBIN ISOLATED PAIR TESTING
+--------------------------------------------------------------------------------
+Total Jobs: 2340
+Average Rate: 195.0 jobs/hour
+
+Testing Strategy: Each unique stocker pair tested in isolation (sequentially)
+This avoids OHV bottleneck and tests maximum stocker I/O throughput
+
+Round-Robin Schedule:
+Block   Time Range                Pair                      Jobs      
+--------------------------------------------------------------------------------
+1       00:00 - 01:12             STKR34N ↔ STKR35S         240       
+2       01:12 - 02:24             STKR31N ↔ STKR35S         224       
+3       02:24 - 03:36             STKR31N ↔ STKR33N         240       
+4       03:36 - 04:48             STKR33N ↔ STKR35N         240       
+5       04:48 - 06:00             STKR31N ↔ STKR35N         240       
+6       06:00 - 07:12             STKR31N ↔ STKR34N         226       
+7       07:12 - 08:24             STKR33N ↔ STKR34N         240       
+8       08:24 - 09:36             STKR33N ↔ STKR35S         210       
+9       09:36 - 10:48             STKR35S ↔ STKR35N         240       
+10      10:48 - 12:00             STKR34N ↔ STKR35N         240       
+
+Production Jobs: 2340
+Transition Moves: 0 (between round-robin blocks)
+Total Jobs: 2340
+
+PHASE 2 - PRODUCTION PATTERN SIMULATION
+--------------------------------------------------------------------------------
+Production Jobs: 4192
+Transition Moves: 8 (Phase 1→Phase 2 carrier redistribution)
+Total Jobs: 4200
+Average Rate: 349.3 jobs/hour
+
+Job Distribution by Stocker Pair (Production Jobs Only):
+  STKR31N -> STKR35N:  218 jobs ( 5.20%)
+  STKR31N -> STKR35S:  252 jobs ( 6.01%)
+  STKR33N -> STKR35N:   99 jobs ( 2.36%)
+  STKR33N -> STKR35S:  377 jobs ( 8.99%)
+  STKR34N -> STKR35N:  510 jobs (12.17%)
+  STKR34N -> STKR35S:   51 jobs ( 1.22%)
+  STKR35N -> STKR31N:  160 jobs ( 3.82%)
+  STKR35N -> STKR33N:   79 jobs ( 1.88%)
+  STKR35N -> STKR34N:  183 jobs ( 4.37%)
+  STKR35N -> STKR35S:  791 jobs (18.87%)
+  STKR35S -> STKR31N:  309 jobs ( 7.37%)
+  STKR35S -> STKR33N:  397 jobs ( 9.47%)
+  STKR35S -> STKR34N:  379 jobs ( 9.04%)
+  STKR35S -> STKR35N:  387 jobs ( 9.23%)
+
+TRAFFIC MATRIX BALANCING ANALYSIS
+--------------------------------------------------------------------------------
+
+Original (Unbalanced) Traffic Ratios:
+Stocker    Out        In         Balance   
+STKR31N    19.6       12.0             +7.6
+STKR33N    20.2       12.0             +8.2
+STKR34N    24.8       14.0            +10.8
+STKR35S    42.2       48.9             -6.7
+STKR35N    30.3       50.2            -19.9
+
+Balanced Traffic Ratios (Applied to Phase 2):
+Stocker    Out        In         Balance   
+STKR31N    15.2       15.2             -0.0
+STKR33N    15.4       15.4             +0.0
+STKR34N    18.2       18.2             -0.0
+STKR35S    47.7       47.7             +0.0
+STKR35N    39.3       39.3             -0.0
+
+Relative Traffic Changes (Balanced / Original):
+From       To         Original     Balanced     Scale     
+STKR31N    STKR33N    0.00         0.00         0.000     
+STKR31N    STKR34N    0.00         0.00         0.000     
+STKR31N    STKR35N    9.50         7.06         0.743     
+STKR31N    STKR35S    10.10        8.16         0.808     
+STKR33N    STKR31N    0.00         0.00         0.000     
+STKR33N    STKR34N    0.00         0.00         0.000     
+STKR33N    STKR35N    4.50         3.22         0.715     
+STKR33N    STKR35S    15.70        12.21        0.777     
+STKR34N    STKR31N    0.00         0.00         0.000     
+STKR34N    STKR33N    0.00         0.00         0.000     
+STKR34N    STKR35N    22.70        16.50        0.727     
+STKR34N    STKR35S    2.10         1.66         0.791     
+STKR35N    STKR31N    3.60         5.19         1.442     
+STKR35N    STKR33N    1.70         2.56         1.505     
+STKR35N    STKR34N    4.00         5.92         1.480     
+STKR35N    STKR35S    21.00        25.64        1.221     
+STKR35S    STKR31N    8.40         10.03        1.194     
+STKR35S    STKR33N    10.30        12.84        1.247     
+STKR35S    STKR34N    10.00        12.26        1.226     
+STKR35S    STKR35N    13.50        12.55        0.930     
+
+STOCKER UTILIZATION (Total jobs touching each stocker)
+--------------------------------------------------------------------------------
+Stocker    Phase 1         Phase 2         Total          
+STKR31N    930             942             1872           
+STKR33N    930             956             1886           
+STKR34N    946             1127            2073           
+STKR35S    914             2948            3862           
+STKR35N    960             2427            3387           
+
+================================================================================
+Output Files: phase1_jobs.csv, phase2_jobs.csv
+================================================================================
